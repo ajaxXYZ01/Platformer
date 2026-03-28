@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://bir324o0vbwfn"]
+
+[ext_resource type="Texture2D" uid="uid://dx31olaanunrl" path="res://sprites/player/player-sprite.png" id="1_g2els"]
+[ext_resource type="Script" uid="uid://cdhgohf0gy5jn" path="res://script/player/player.gd" id="1_qlg0r"]
+[ext_resource type="Script" uid="uid://bosnesb4wsdeq" path="res://script/player/fsm/movement/states/idle.gd" id="3_qhqgy"]
+[ext_resource type="Script" uid="uid://dnb20xicc8cgd" path="res://script/player/fsm/movement/movement_fsm.gd" id="3_tuyoq"]
+[ext_resource type="Script" uid="uid://cf7v0hh7t1ghj" path="res://script/player/camera.gd" id="3_y4r1p"]
+[ext_resource type="Script" uid="uid://by8ywpoy8xk3l" path="res://script/player/fsm/movement/states/walk.gd" id="4_dqkch"]
+[ext_resource type="Script" uid="uid://cdmyrdraj5ewv" path="res://script/player/fsm/movement/states/jump.gd" id="6_tuyoq"]
+[ext_resource type="Script" uid="uid://b4vtfg8cmjvxi" path="res://script/player/fsm/movement/states/fall.gd" id="7_fjrip"]
+[ext_resource type="Script" uid="uid://cywlvhftytuhu" path="res://script/player/fsm/movement/states/land.gd" id="8_smehm"]
+[ext_resource type="Script" uid="uid://bsm0s48vuweq6" path="res://script/player/trail.gd" id="9_ur7pv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hjaqi"]
+size = Vector2(24, 36)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fjrip"]
+font_size = 10
+
+[sub_resource type="Curve" id="Curve_ur7pv"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.44285715, 0.25842702), 0.48689124, 0.48689124, 0, 0, Vector2(1, 0.3370787), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_y4r1p"]
+offsets = PackedFloat32Array(0, 0.6372549)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
+
+[node name="Player" type="CharacterBody2D" unique_id=1831822075]
+collision_mask = 60
+script = ExtResource("1_qlg0r")
+max_fall_speed = 700.0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2029102255]
+texture = ExtResource("1_g2els")
+
+[node name="Collision Shape" type="CollisionShape2D" parent="." unique_id=1184558941]
+shape = SubResource("RectangleShape2D_hjaqi")
+debug_color = Color(0, 0.32666668, 0.7, 0.41960785)
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1569909522]
+script = ExtResource("3_y4r1p")
+look_ahead_x = 12.0
+look_smooth_x = 8.0
+look_ahead_y = 64.0
+fall_threshold = 100.0
+rise_threshold = -100.0
+look_smooth_y = 16.0
+follow_speed = 4.0
+
+[node name="Movement FSM" type="Node" parent="." unique_id=2016229875 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_tuyoq")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="Movement FSM" unique_id=6842850]
+script = ExtResource("3_qhqgy")
+
+[node name="Walk" type="Node" parent="Movement FSM" unique_id=1852079664]
+script = ExtResource("4_dqkch")
+
+[node name="Jump" type="Node" parent="Movement FSM" unique_id=6645032]
+script = ExtResource("6_tuyoq")
+max_jump_height = 64.0
+
+[node name="Fall" type="Node" parent="Movement FSM" unique_id=1347992702]
+script = ExtResource("7_fjrip")
+
+[node name="Land" type="Node" parent="Movement FSM" unique_id=1263784622]
+script = ExtResource("8_smehm")
+
+[node name="Debug" type="Node2D" parent="." unique_id=2121073906]
+
+[node name="Current State" type="Label" parent="Debug" unique_id=926947096]
+offset_left = -14.0
+offset_top = -35.0
+offset_right = 16.0
+offset_bottom = -12.0
+text = "null"
+label_settings = SubResource("LabelSettings_fjrip")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Debug Trail" type="Line2D" parent="Debug" unique_id=1085642160]
+z_index = -1
+width = 6.0
+width_curve = SubResource("Curve_ur7pv")
+gradient = SubResource("Gradient_y4r1p")
+joint_mode = 2
+end_cap_mode = 2
+script = ExtResource("9_ur7pv")
+max_points = 64
+min_distance = 4.0
+
+[node name="Viewport" type="CanvasLayer" parent="Debug" unique_id=1900553422]
+
+[node name="Look Ahead Margin" type="Line2D" parent="Debug/Viewport" unique_id=435265234]
+points = PackedVector2Array(320, 0, 320, 360)
+width = 1.0
