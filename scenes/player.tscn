@@ -25,6 +25,10 @@ point_count = 3
 offsets = PackedFloat32Array(0, 0.6372549)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_y4r1p"]
+font_size = 9
+font_color = Color(1, 0.2833333, 0, 1)
+
 [node name="Player" type="CharacterBody2D" unique_id=1831822075]
 collision_mask = 60
 script = ExtResource("1_qlg0r")
@@ -39,13 +43,6 @@ debug_color = Color(0, 0.32666668, 0.7, 0.41960785)
 
 [node name="Camera" type="Camera2D" parent="." unique_id=1569909522]
 script = ExtResource("3_y4r1p")
-look_ahead_x = 12.0
-look_smooth_x = 8.0
-look_ahead_y = 64.0
-fall_threshold = 100.0
-rise_threshold = -100.0
-look_smooth_y = 16.0
-follow_speed = 4.0
 
 [node name="Movement FSM" type="Node" parent="." unique_id=2016229875 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("3_tuyoq")
@@ -59,7 +56,7 @@ script = ExtResource("4_dqkch")
 
 [node name="Jump" type="Node" parent="Movement FSM" unique_id=6645032]
 script = ExtResource("6_tuyoq")
-max_jump_height = 64.0
+max_jump_height = 120.0
 
 [node name="Fall" type="Node" parent="Movement FSM" unique_id=1347992702]
 script = ExtResource("7_fjrip")
@@ -95,3 +92,25 @@ min_distance = 4.0
 [node name="Look Ahead Margin" type="Line2D" parent="Debug/Viewport" unique_id=435265234]
 points = PackedVector2Array(320, 0, 320, 360)
 width = 1.0
+
+[node name="Label" type="Label" parent="Debug/Viewport/Look Ahead Margin" unique_id=1533128886]
+offset_left = 304.0
+offset_top = 120.0
+offset_right = 390.0
+offset_bottom = 143.0
+rotation = -1.5707964
+text = "look ahead margin"
+label_settings = SubResource("LabelSettings_y4r1p")
+vertical_alignment = 1
+
+[node name="Bottom Margin" type="Line2D" parent="Debug/Viewport" unique_id=1541623131]
+points = PackedVector2Array(0, 304, 640, 304)
+width = 1.0
+
+[node name="Label" type="Label" parent="Debug/Viewport/Bottom Margin" unique_id=974220344]
+offset_top = 288.0
+offset_right = 66.0
+offset_bottom = 301.0
+text = "bottom margin"
+label_settings = SubResource("LabelSettings_y4r1p")
+metadata/_edit_use_anchors_ = true
